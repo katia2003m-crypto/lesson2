@@ -1,0 +1,7 @@
+﻿
+.env
+**/.env
+lesson_08/.env
+get_company_id.py
+**/__pycache__/
+.vscode/
