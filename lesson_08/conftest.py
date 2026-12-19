@@ -1,13 +1,23 @@
 import os
-import sys
-from pathlib import Path
+import uuid
 
-sys.path.insert(0, os.path.dirname(__file__))
+import pytest
 
-env_file = Path(__file__).resolve().parent / ".env"
-if env_file.exists():
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line and not line.startswith("#") and "=" in line:
-            key, value = line.split("=", 1)
-            os.environ[key.strip()] = value.strip()
+from project_page import ProjectPage
+
+BASE_URL = os.getenv("YOUGILE_BASE_URL", "https://ru.yougile.com")
+TOKEN = os.getenv("YOUGILE_TOKEN")
+
+
+@pytest.fixture(scope="session")
+def project_page() -> ProjectPage:
+    """Фикстура PageObject. Требует YOUGILE_TOKEN."""
+    if not TOKEN:
+        pytest.skip("Не задана переменная YOUGILE_TOKEN")
+    return ProjectPage(BASE_URL, TOKEN)
+
+
+@pytest.fixture
+def unique_title() -> str:
+    """Уникальное имя проекта для стабильности тестов."""
+    return f"Test Project {uuid.uuid4().hex[:8]}"
