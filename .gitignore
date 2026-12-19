@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.env
+**/.env
+lesson_08/.env
+get_token.py
+get_company_id.py
+allure-results/
+allure-report/
